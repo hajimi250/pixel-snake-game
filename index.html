@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>像素贪吃蛇</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- 游戏头部信息 -->
+        <div class="game-header">
+            <div class="game-stats">
+                <div class="stat">
+                    <span class="stat-label">分数</span>
+                    <span class="stat-value" id="score">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">关卡</span>
+                    <span class="stat-value" id="level">1</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">最高分</span>
+                    <span class="stat-value" id="highScore">0</span>
+                </div>
+            </div>
+            <div class="controls">
+                <button class="btn btn-sound" id="soundToggle">♪ 音效: 开</button>
+            </div>
+        </div>
+
+        <!-- 游戏画布 -->
+        <canvas id="gameCanvas" class="game-canvas"></canvas>
+
+        <!-- 道具状态 -->
+        <div class="effect-status" id="effectStatus"></div>
+
+        <!-- 菜单屏幕 -->
+        <div class="screen-overlay active" id="menuScreen">
+            <div class="menu-title">像素贪吃蛇</div>
+            <div class="menu-snake">🐍</div>
+            <div class="screen-subtitle">3个关卡等你挑战</div>
+            <div class="screen-buttons">
+                <button class="btn" onclick="game.startGame()">开始游戏</button>
+            </div>
+            <div class="menu-controls">
+                方向键/WASD: 移动<br>
+                空格: 暂停<br>
+                回车: 确认
+            </div>
+        </div>
+
+        <!-- 游戏结束屏幕 -->
+        <div class="screen-overlay" id="gameOverScreen">
+            <div class="game-over-title">游戏结束</div>
+            <div class="screen-score">得分: <span id="finalScore">0</span></div>
+            <div class="screen-hint">按 回车/空格 返回菜单</div>
+            <div class="screen-buttons">
+                <button class="btn" onclick="game.returnToMenu()">返回菜单</button>
+                <button class="btn" onclick="game.startGame()">重新开始</button>
+            </div>
+        </div>
+
+        <!-- 关卡通关屏幕 -->
+        <div class="screen-overlay" id="levelCompleteScreen">
+            <div class="level-complete-title">关卡通关!</div>
+            <div class="screen-score">得分: <span id="levelScore">0</span></div>
+            <div class="screen-hint">准备好进入下一关了吗?</div>
+            <div class="screen-buttons">
+                <button class="btn" onclick="game.nextLevel()">下一关</button>
+            </div>
+        </div>
+
+        <!-- 胜利屏幕 -->
+        <div class="screen-overlay" id="winScreen">
+            <div class="win-title">恭喜通关!</div>
+            <div class="menu-snake">🏆</div>
+            <div class="screen-score">最终得分: <span id="winScore">0</span></div>
+            <div class="screen-hint">你完成了所有关卡!</div>
+            <div class="screen-buttons">
+                <button class="btn" onclick="game.returnToMenu()">返回菜单</button>
+                <button class="btn" onclick="game.startGame()">再玩一次</button>
+            </div>
+        </div>
+
+        <!-- 暂停屏幕 -->
+        <div class="screen-overlay" id="pauseScreen">
+            <div class="pause-title">游戏暂停</div>
+            <div class="screen-hint">按 空格/ESC 继续</div>
+            <div class="screen-buttons">
+                <button class="btn" onclick="game.resumeGame()">继续</button>
+                <button class="btn" onclick="game.returnToMenu()">返回菜单</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/utils.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/snake.js"></script>
+    <script src="js/food.js"></script>
+    <script src="js/obstacle.js"></script>
+    <script src="js/item.js"></script>
+    <script src="js/level.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
