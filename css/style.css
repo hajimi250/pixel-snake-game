@@ -262,3 +262,14 @@ body {
 .progress-bar {
     animation: progress-glow 2s infinite;
 }
+
+/* 版权信息 */
+.copyright {
+    text-align: center;
+    padding: 15px;
+    margin-top: 10px;
+    font-size: 10px;
+    color: #666;
+    font-family: 'Press Start 2P', monospace;
+    letter-spacing: 1px;
+}
